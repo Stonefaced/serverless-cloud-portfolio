@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASISH KUMAR PATRO — Cloud Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Aspiring Cloud Engineer</p>
+      <h1>Hi, I'm Asish Kumar Patro</h1>
+      <p class="subtitle">
+        2nd Year Computer Science Student learning cloud architecture,
+        serverless computing, and CI/CD automation.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/Stonefaced" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/asish-kumar-patro-36b8b02b8/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:patroak06@gmail.com">Email Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>About Me</h2>
+      <p>
+        I'm passionate about understanding how modern web apps run in the cloud without managing
+        physical servers. I built this portfolio to practice static cloud hosting, serverless APIs,
+        NoSQL/key-value storage, and automated deployments.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Skills &amp; Tools</h2>
+      <ul class="tags">
+        <li>HTML5 &amp; CSS3</li>
+        <li>JavaScript</li>
+        <li>Serverless Functions</li>
+        <li>Cloud Storage / KV</li>
+        <li>Git &amp; GitHub Actions</li>
+        <li>REST APIs</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Featured Project: Serverless Cloud Portfolio</h2>
+      <p>
+        This site is hosted as a static frontend in the cloud and calls a serverless function
+        to read and increment a live visitor count stored in a cloud key-value database.
+      </p>
+      <ul class="bullets">
+        <li><strong>Frontend:</strong> Static HTML/CSS/JS served over HTTPS</li>
+        <li><strong>Backend API:</strong> Serverless Worker function handling visitor count requests</li>
+        <li><strong>Database:</strong> Cloud key-value store persisting total page views</li>
+        <li><strong>CI/CD:</strong> Automatic redeployment on every Git push</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built by Asish Kumar Patro</span>
+      <span class="counter-pill">
+        Visitors: <strong id="visitor-count">loading...</strong>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const COUNTER_API_URL = "https://raspy-credit-c5fa.2505264.workers.dev";
+
+    async function updateVisitorCount() {
+      const countEl = document.getElementById("visitor-count");
+
+      try {
+        const response = await fetch(COUNTER_API_URL, { method: "POST" });
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+        const data = await response.json();
+        countEl.textContent = data.views.toLocaleString();
+      } catch (err) {
+        console.error("Failed to fetch visitor count:", err);
+        countEl.textContent = "Unavailable";
+      }
+    }
+
+    updateVisitorCount();
+  </script>
+</body>
+</html>
