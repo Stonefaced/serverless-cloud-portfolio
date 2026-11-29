@@ -32,9 +32,9 @@ Visitor Browser ──(HTTPS)──▶ Static Assets (index.html + style.css)
 
 ## Project Structure
 
-- `index.html` — Portfolio layout and client-side visitor counter script
-- `style.css` — Responsive styling and card layout
-- `worker.js` — Serverless function that reads, increments, and returns the visitor count as JSON
+- `index.html` - Portfolio layout and client-side visitor counter script
+- `style.css` - Responsive styling and card layout
+- `worker.js` - Serverless function that reads, increments, and returns the visitor count as JSON
 
 ## Key Concepts Practiced
 
